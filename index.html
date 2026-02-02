@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>🎉 Happy Birthday 🎉</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* AESTHETIC BACKGROUND */
+body {
+  min-height: 100vh;
+  background: linear-gradient(120deg, #ff9a9e, #fad0c4, #fbc2eb);
+  background-size: 400% 400%;
+  animation: gradient 12s ease infinite;
+  text-align: center;
+  color: #fff;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* TITLE */
+h1 {
+  margin-top: 20px;
+  font-size: 2.5rem;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* SLIDER */
+.slider {
+  width: 90%;
+  max-width: 350px;
+  margin: 30px auto;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.slider img {
+  width: 100%;
+  display: none;
+}
+
+.slider img.active {
+  display: block;
+}
+
+/* CAKE AREA */
+.cake-area {
+  position: relative;
+  margin-top: 40px;
+}
+
+.cake {
+  width: 220px;
+}
+
+.knife {
+  width: 120px;
+  position: absolute;
+  right: -60px;
+  top: 30px;
+  cursor: pointer;
+  transition: transform 0.5s ease;
+}
+
+.cut .knife {
+  transform: translateX(-90px) rotate(-20deg);
+}
+
+.slice {
+  position: absolute;
+  width: 110px;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 10px;
+  display: none;
+}
+
+.cut .slice {
+  display: block;
+}
+
+/* MESSAGE */
+.message {
+  margin-top: 30px;
+  font-size: 1.4rem;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.show {
+  opacity: 1;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎂 Happy Birthday 🎉</h1>
+
+<!-- PHOTO SLIDES -->
+<div class="slider">
+  <img src="https://g.co/gemini/share/bc78db260fa6" class="active">
+  <img src="https://g.co/gemini/share/93456dcc9099">
+  <img src="https://g.co/gemini/share/729b7803c239">
+</div>
+
+<!-- CAKE -->
+<div class="cake-area" id="cakeBox">
+  <img src="https://photos.app.goo.gl/bm4GJtEe4BVPYzaz5" class="cake">
+  <img src="https://photos.app.goo.gl/CG2YptyLTz4Xpy5dA" class="knife" id="knife">
+  <img src="https://photos.app.goo.gl/GubjNG6y3pLkpvrGA" class="slice">
+</div>
+
+<div class="message" id="msg">
+  🎈 Wishing you love, joy & happiness always 💖
+</div>
+
+<audio id="song" src="happy-birthday.mp3"></audio>
+
+<script>
+// SLIDER
+let slides = document.querySelectorAll(".slider img");
+let index = 0;
+
+setInterval(() => {
+  slides[index].classList.remove("active");
+  index = (index + 1) % slides.length;
+  slides[index].classList.add("active");
+}, 3000);
+
+// CAKE CUT
+let knife = document.getElementById("knife");
+let cakeBox = document.getElementById("cakeBox");
+let song = document.getElementById("song");
+let msg = document.getElementById("msg");
+
+knife.addEventListener("click", () => {
+  cakeBox.classList.add("cut");
+  song.play();
+  msg.classList.add("show");
+});
+</script>
+
+</body>
+</html>
